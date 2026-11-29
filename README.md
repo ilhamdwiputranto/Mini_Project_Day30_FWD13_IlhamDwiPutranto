@@ -4,7 +4,9 @@
 
 - **Nama:** Ilham Dwi Putranto
 - **Kelas:** Full-Stack Web Development
+- **Case Study:** Marketplace (`https://fakestoreapi.com`)
 - **GitHub:** [ilhamdwiputranto](https://github.com/ilhamdwiputranto)
+- **Repository GitHub:** [https://github.com/ilhamdwiputranto/Mini_Project_Day30_FWD13_IlhamDwiPutranto](https://github.com/ilhamdwiputranto/Mini_Project_Day30_FWD13_IlhamDwiPutranto)
 - **LinkedIn:** [Ilham Dwi Putranto](https://www.linkedin.com/in/ilham-dwi-putranto)
 
 ---
@@ -29,37 +31,38 @@ Aplikasi web frontend berbasis **React.js** dan **Tailwind CSS** yang merupakan 
 ## Struktur Folder
 
 ```text
-mini-project-30/
+├── docs/                          # Kumpulan screenshot tampilan desktop & mobile untuk dokumentasi
 ├── public/images/
-│   └── logo.png
+│   └── logo.png                   # Aset gambar statis publik (logo aplikasi)
 ├── src/
 │   ├── assets/
 │   │   └── hero.png
 │   ├── components/
-│   │   ├── Card.jsx
-│   │   ├── FeaturedCard.jsx
-│   │   ├── Footer.jsx
-│   │   ├── Header.jsx
-│   │   ├── Hero.jsx
-│   │   ├── Pagination.jsx
-│   │   └── ProtectedRoute.jsx
+│   │   ├── Card.jsx               # Komponen kartu item produk beserta tombol tambah ke keranjang
+│   │   ├── FeaturedCard.jsx       # Komponen sorotan produk unggulan (rating tertinggi)
+│   │   ├── Footer.jsx             # Komponen footer navigasi dan informasi hak cipta
+│   │   ├── Header.jsx             # Komponen navbar responsif dengan indikator keranjang & status login
+│   │   ├── Hero.jsx               # Komponen banner utama di halaman beranda
+│   │   ├── Pagination.jsx         # Komponen navigasi perpindahan halaman (Prev/Next & nomor halaman)
+│   │   └── ProtectedRoute.jsx     # Komponen pembungkus untuk membatasi akses halaman khusus user login
 │   ├── context/
-│   │   ├── AuthContext.jsx
-│   │   └── CartContext.jsx
+│   │   ├── AuthContext.jsx        # Manajemen state global autentikasi (login, register, logout, token)
+│   │   └── CartContext.jsx        # Manajemen state global keranjang belanja & notifikasi toast
 │   ├── pages/
-│   │   ├── Cart.jsx
-│   │   ├── Home.jsx
-│   │   ├── Login.jsx
-│   │   ├── ManageProducts.jsx
-│   │   ├── ProductDetail.jsx
-│   │   ├── Register.jsx
-│   │   ├── UserDetail.jsx
-│   │   └── UsersList.jsx
+│   │   ├── Cart.jsx               # Halaman keranjang belanja, pengaturan jumlah item, dan checkout
+│   │   ├── Home.jsx               # Halaman utama katalog produk dengan filter kategori, pencarian & pagination
+│   │   ├── Login.jsx              # Halaman form login pengguna untuk mendapatkan akses token
+│   │   ├── ManageProducts.jsx     # Halaman Seller Center untuk CRUD produk (tambah, edit, hapus)
+│   │   ├── ProductDetail.jsx      # Halaman informasi detail produk beserta produk terkait
+│   │   ├── Register.jsx           # Halaman pendaftaran akun baru dengan validasi form
+│   │   ├── UserDetail.jsx         # Halaman detail profil user/pembeli (protected)
+│   │   └── UsersList.jsx          # Halaman daftar user/pembeli dari API dengan pagination (protected)
 │   ├── services/
+│   │   └── api.js                 # Konfigurasi Axios, request interceptor token, dan fungsi endpoint API
 │   ├── App.css
-│   ├── App.jsx
+│   ├── App.jsx                    # Konfigurasi routing utama aplikasi (public & protected routes)
 │   ├── index.css
-│   └── main.jsx
+│   └── main.jsx                   # Entry point aplikasi React dan pembungkus Provider (Router, Auth, Cart)
 ├── .gitignore
 ├── eslint.config.js
 ├── index.html
@@ -99,9 +102,10 @@ mini-project-30/
 
 ## Cara Menjalankan Project
 
-1. Ekstrak file ZIP dan masuk ke direktori proyek:
+1. Clone repository GitHub ini dan masuk ke direktori proyek:
    ```bash
-   cd dibitech-marketplace-react
+   git clone https://github.com/ilhamdwiputranto/Mini_Project_Day30_FWD13_IlhamDwiPutranto.git
+   cd Mini_Project_Day30_FWD13_IlhamDwiPutranto
    ```
 2. Instal seluruh dependensi:
    ```bash
