@@ -161,3 +161,9 @@ Aplikasi web frontend berbasis **React.js** dan **Tailwind CSS** yang merupakan 
 |               Users List (Desktop)               |              Users List (Mobile)               |
 | :----------------------------------------------: | :--------------------------------------------: |
 | ![Desktop Userlist](./docs/desktop-userlist.png) | ![Mobile Userlist](./docs/mobile-userlist.png) |
+
+### 5. Penanganan Kondisi Request (Error Handling & Retry)
+
+|           Error Handling & Retry (Desktop)            |           Error Handling & Retry (Mobile)           |
+| :---------------------------------------------------: | :-------------------------------------------------: |
+| ![Desktop Error & Retry](./docs/desktop-skeleton.png) | ![Mobile Error & Retry](./docs/mobile-skeleton.png) |
