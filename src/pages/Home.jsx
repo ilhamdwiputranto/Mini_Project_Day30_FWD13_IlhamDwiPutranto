@@ -2,8 +2,6 @@ import { useState, useEffect } from "react";
 import Hero from "../components/Hero";
 import { getAllProducts } from "../services/api";
 
-// Halaman utama (Beranda) yang menampilkan banner hero dan daftar katalog produk.
-
 function Home() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
