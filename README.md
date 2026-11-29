@@ -1,10 +1,11 @@
 # Mini Project React: DibiTech Marketplace
 
-**Full Stack Web Development Bootcamp — Dibimbing.id**
+**Full Stack Web Development Bootcamp**
 
 - **Nama:** Ilham Dwi Putranto
-- **Case Study:** Marketplace (`https://fakestoreapi.com`)
-- **Repository GitHub:** [https://github.com/ilhamdwiputranto/dibitech-marketplace-react](https://github.com/ilhamdwiputranto/dibitech-marketplace-react)
+- **Kelas:** Full-Stack Web Development
+- **GitHub:** [ilhamdwiputranto](https://github.com/ilhamdwiputranto)
+- **LinkedIn:** [Ilham Dwi Putranto](https://www.linkedin.com/in/ilham-dwi-putranto)
 
 ---
 
@@ -22,6 +23,53 @@ Aplikasi web frontend berbasis **React.js** dan **Tailwind CSS** yang merupakan 
 4. **Tailwind CSS (`^3.4.17`)** — Utility-first CSS framework untuk styling responsif dan konsisten di desktop maupun mobile.
 5. **Lucide React (`^0.468.0`)** — Koleksi ikon SVG modern yang ringan untuk elemen navigasi dan UI.
 6. **Vite (`^6.0.5`)** — Build tool dan development server yang cepat.
+
+---
+
+## Struktur Folder
+
+```text
+mini-project-30/
+├── public/images/
+│   └── logo.png
+├── src/
+│   ├── assets/
+│   │   └── hero.png
+│   ├── components/
+│   │   ├── Card.jsx
+│   │   ├── FeaturedCard.jsx
+│   │   ├── Footer.jsx
+│   │   ├── Header.jsx
+│   │   ├── Hero.jsx
+│   │   ├── Pagination.jsx
+│   │   └── ProtectedRoute.jsx
+│   ├── context/
+│   │   ├── AuthContext.jsx
+│   │   └── CartContext.jsx
+│   ├── pages/
+│   │   ├── Cart.jsx
+│   │   ├── Home.jsx
+│   │   ├── Login.jsx
+│   │   ├── ManageProducts.jsx
+│   │   ├── ProductDetail.jsx
+│   │   ├── Register.jsx
+│   │   ├── UserDetail.jsx
+│   │   └── UsersList.jsx
+│   ├── services/
+│   ├── App.css
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── .gitignore
+├── eslint.config.js
+├── index.html
+├── package-lock.json
+├── package.json
+├── postcss.config.js
+├── README.md
+├── tailwind.config.js
+└── vite.config.js
+```
 
 ---
 
@@ -69,3 +117,43 @@ Aplikasi web frontend berbasis **React.js** dan **Tailwind CSS** yang merupakan 
 
 - **Username:** `mor_2314`
 - **Password:** `83r5^_`
+
+---
+
+## Tampilan Aplikasi (Screenshots)
+
+### 1. Halaman Utama (Home)
+
+|             Tampilan Desktop             |            Tampilan Mobile             |
+| :--------------------------------------: | :------------------------------------: |
+| ![Desktop Home](./docs/desktop-home.png) | ![Mobile Home](./docs/mobile-home.png) |
+
+### 2. Autentikasi & Proteksi Rute (Register & Protected Route)
+
+|            Halaman Register (Desktop)            |           Halaman Register (Mobile)            |
+| :----------------------------------------------: | :--------------------------------------------: |
+| ![Desktop Register](./docs/desktop-register.png) | ![Mobile Register](./docs/mobile-register.png) |
+
+|             Protected Route (Desktop)              |             Protected Route (Mobile)             |
+| :------------------------------------------------: | :----------------------------------------------: |
+| ![Desktop Protected](./docs/desktop-protected.png) | ![Mobile Protected](./docs/mobile-protected.png) |
+
+### 3. Detail Produk & Keranjang Belanja
+
+|                   Detail Produk (Desktop)                    |                   Detail Produk (Mobile)                   |
+| :----------------------------------------------------------: | :--------------------------------------------------------: |
+| ![Desktop Detail Product](./docs/desktop-detail-product.png) | ![Mobile Detail Product](./docs/mobile-detail-product.png) |
+
+|       Keranjang Belanja (Desktop)        |       Keranjang Belanja (Mobile)       |
+| :--------------------------------------: | :------------------------------------: |
+| ![Desktop Cart](./docs/desktop-cart.png) | ![Mobile Cart](./docs/mobile-cart.png) |
+
+### 4. Manajemen Produk & Daftar Pengguna
+
+|      Manage Products / Seller (Desktop)      |     Manage Products / Seller (Mobile)      |
+| :------------------------------------------: | :----------------------------------------: |
+| ![Desktop Seller](./docs/desktop-seller.png) | ![Mobile Seller](./docs/mobile-seller.png) |
+
+|               Users List (Desktop)               |              Users List (Mobile)               |
+| :----------------------------------------------: | :--------------------------------------------: |
+| ![Desktop Userlist](./docs/desktop-userlist.png) | ![Mobile Userlist](./docs/mobile-userlist.png) |

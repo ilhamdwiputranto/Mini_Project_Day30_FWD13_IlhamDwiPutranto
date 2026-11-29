@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { LogIn, AlertCircle, KeyRound, User, Info } from "lucide-react";
+import { LogIn, AlertCircle, KeyRound, User, Info, ShieldAlert } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
 function Login() {
@@ -13,6 +13,8 @@ function Login() {
   const location = useLocation();
 
   const from = location.state?.from?.pathname || "/users";
+
+  const redirectMessage = location.state?.message;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -39,6 +41,14 @@ function Login() {
           <h1 className="text-2xl font-extrabold text-[#0f172a]">Masuk ke DibiTech</h1>
           <p className="text-xs text-slate-500 mt-1">Gunakan kredensial FakeStore API untuk mendapatkan akses token</p>
         </div>
+
+        {/* Peringatan jika dialihkan dari halaman yang butuh login */}
+        {redirectMessage && !error && (
+          <div className="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center gap-2">
+            <ShieldAlert size={16} className="shrink-0 text-amber-600" />
+            <span>{redirectMessage}</span>
+          </div>
+        )}
 
         {/* Info Demo Account */}
         <div className="mb-5 p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 text-xs text-indigo-900">
