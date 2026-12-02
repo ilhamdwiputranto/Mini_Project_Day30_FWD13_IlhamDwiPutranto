@@ -1,6 +1,10 @@
 # Mini Project React: DibiTech Marketplace (Day-30 dan Day-35)
 
-**Full Stack Web Development Bootcamp**
+## **Live Demo Deployment:**
+
+## [https://dibitech-ilham-fwd13.vercel.app](https://dibitech-ilham-fwd13.vercel.app)
+
+**Full Stack Web Development Bootcamp :**
 
 - **Nama:** Ilham Dwi Putranto
 - **Kelas:** Full-Stack Web Development
@@ -9,7 +13,6 @@
 - **GitHub:** [ilhamdwiputranto](https://github.com/ilhamdwiputranto)
 - **Repository GitHub:** [https://github.com/ilhamdwiputranto/Mini_Project_Day30_FWD13_IlhamDwiPutranto](https://github.com/ilhamdwiputranto/Mini_Project_Day30_FWD13_IlhamDwiPutranto)
 - **LinkedIn:** [Ilham Dwi Putranto](https://www.linkedin.com/in/ilham-dwi-putranto)
-- **Live Demo:** [https://dibitech-ilham-fwd13.vercel.app](https://dibitech-ilham-fwd13.vercel.app)
 
 ---
 
