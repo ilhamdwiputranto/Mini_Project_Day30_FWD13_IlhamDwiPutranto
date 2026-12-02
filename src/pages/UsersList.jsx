@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Users, Mail, Phone, MapPin, ShieldCheck, ArrowRight, AlertCircle } from "lucide-react";
+import { Users, Mail, Phone, MapPin, ArrowRight, AlertCircle } from "lucide-react";
 import { getAllUsers } from "../services/api";
-import { useAuth } from "../context/AuthContext";
 import Pagination from "../components/Pagination";
 
 const USERS_PER_PAGE = 6;
@@ -12,7 +11,6 @@ function UsersList() {
   const [currentPage, setCurrentPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const { token } = useAuth();
 
   useEffect(() => {
     const fetchUsers = async () => {
@@ -35,25 +33,12 @@ function UsersList() {
 
   return (
     <main className="container-main py-8">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 bg-[#0f172a] text-white p-6 rounded-2xl shadow-md">
-        <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 bg-emerald-950/70 border border-emerald-700/50 px-2.5 py-1 rounded-full mb-2">
-            <ShieldCheck size={14} />
-            <span>Protected Route • Bearer Token Active</span>
-          </div>
-          <h1 className="text-2xl font-extrabold flex items-center gap-2">
-            <Users size={24} className="text-indigo-400" />
-            <span>Daftar User / Pembeli</span>
-          </h1>
-          <p className="text-xs text-slate-400 mt-1">
-            Data diambil dari endpoint <code className="text-indigo-300">GET /users</code> dengan header otorisasi token.
-          </p>
-        </div>
-
-        <div className="text-xs bg-slate-800/80 border border-slate-700 px-3 py-2 rounded-xl max-w-xs truncate">
-          <span className="text-slate-400 block">Session Token:</span>
-          <code className="text-indigo-300 font-mono">{token?.slice(0, 28)}...</code>
-        </div>
+      <div className="mb-8 bg-[#0f172a] text-white p-6 rounded-2xl shadow-md">
+        <h1 className="text-2xl font-extrabold flex items-center gap-2">
+          <Users size={24} className="text-indigo-400" />
+          <span>Daftar User</span>
+        </h1>
+        <p className="text-xs text-slate-400 mt-1">Kelola dan lihat informasi profil pengguna yang terdaftar di DibiTech Marketplace.</p>
       </div>
 
       {loading ? (

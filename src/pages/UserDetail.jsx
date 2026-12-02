@@ -76,11 +76,6 @@ function UserDetail() {
                 <p className="text-sm text-indigo-300">@{userData.username}</p>
               </div>
             </div>
-
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-3 py-1 rounded-full">
-              <ShieldCheck size={14} />
-              Single User Protected
-            </span>
           </div>
 
           <div className="p-6 sm:p-8 space-y-6">

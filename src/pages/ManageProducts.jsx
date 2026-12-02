@@ -1,6 +1,8 @@
 import { useState, useEffect, useMemo } from "react";
-import { PackagePlus, Pencil, Trash2, CheckCircle2, AlertCircle, X, Filter } from "lucide-react";
+import { PackagePlus, Pencil, Trash2, CheckCircle2, AlertCircle, X, Filter, AlertTriangle } from "lucide-react";
 import { getAllProducts, createProduct, updateProduct, deleteProduct, getCategories } from "../services/api";
+
+const FALLBACK_IMAGE = "/images/logo.png";
 
 function ManageProducts() {
   const [products, setProducts] = useState([]);
@@ -10,6 +12,10 @@ function ManageProducts() {
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState(null);
   const [editingId, setEditingId] = useState(null);
+
+  // State untuk modal konfirmasi delete
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
 
   const [formData, setFormData] = useState({
     title: "",
@@ -39,6 +45,11 @@ function ManageProducts() {
     if (filterCategory === "all") return products;
     return products.filter((item) => item.category === filterCategory);
   }, [products, filterCategory]);
+
+  const handleImageError = (e) => {
+    e.currentTarget.onerror = null;
+    e.currentTarget.src = FALLBACK_IMAGE;
+  };
 
   const resetForm = () => {
     setEditingId(null);
@@ -102,16 +113,25 @@ function ManageProducts() {
     }
   };
 
-  const handleDelete = async (id, title) => {
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    setFeedback(null);
     try {
-      await deleteProduct(id);
-      setProducts((prev) => prev.filter((item) => item.id !== id));
+      await deleteProduct(deleteTarget.id);
+      setProducts((prev) => prev.filter((item) => item.id !== deleteTarget.id));
       setFeedback({
         type: "success",
-        text: `Produk "${title}" telah dihapus dari daftar.`,
+        text: `Produk "${deleteTarget.title}" telah dihapus dari daftar.`,
       });
+      if (editingId === deleteTarget.id) {
+        resetForm();
+      }
+      setDeleteTarget(null);
     } catch (err) {
       setFeedback({ type: "error", text: "Gagal menghapus produk." });
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -265,8 +285,9 @@ function ManageProducts() {
                 <div key={item.id} className="p-4 flex items-center justify-between gap-4 hover:bg-slate-50 transition">
                   <div className="flex items-center gap-3 min-w-0">
                     <img
-                      src={item.image}
+                      src={item.image || FALLBACK_IMAGE}
                       alt={item.title}
+                      onError={handleImageError}
                       className="w-12 h-12 object-contain rounded-lg border border-slate-200 p-1 bg-white shrink-0"
                     />
                     <div className="min-w-0">
@@ -287,7 +308,7 @@ function ManageProducts() {
                       <Pencil size={15} />
                     </button>
                     <button
-                      onClick={() => handleDelete(item.id, item.title)}
+                      onClick={() => setDeleteTarget(item)}
                       title="Hapus Produk"
                       className="p-2 rounded-lg text-rose-600 bg-rose-50 hover:bg-rose-100 transition">
                       <Trash2 size={15} />
@@ -299,6 +320,45 @@ function ManageProducts() {
           )}
         </div>
       </div>
+
+      {/* Modal Pop-up Konfirmasi Delete */}
+      {deleteTarget && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4"
+          onClick={() => !deleting && setDeleteTarget(null)}>
+          <div className="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-start gap-4">
+              <div className="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                <AlertTriangle size={22} />
+              </div>
+              <div className="min-w-0 flex-1">
+                <h3 className="text-base font-extrabold text-[#0f172a]">Hapus Produk?</h3>
+                <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+                  Apakah Anda yakin ingin menghapus produk <strong className="text-slate-800">"{deleteTarget.title}"</strong>? Tindakan ini tidak
+                  dapat dibatalkan.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-end gap-2.5 mt-6">
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={() => setDeleteTarget(null)}
+                className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 transition">
+                Batal
+              </button>
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={confirmDelete}
+                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold disabled:opacity-50 transition">
+                {deleting ? "Menghapus..." : "Ya, Hapus"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
