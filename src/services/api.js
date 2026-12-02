@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://fakestoreapi.com",
+  baseURL: import.meta.env.VITE_API_BASE_URL || "https://fakestoreapi.com",
   headers: {
     "Content-Type": "application/json",
   },
@@ -77,7 +77,7 @@ export const getCategories = async () => {
 };
 
 export const getProductsByCategory = async (category, page = 1, limit = 8, search = "") => {
-  // Susun query params
+  // query params
   const queryParams = { page, limit };
   if (search.trim()) {
     queryParams.q = search.trim();

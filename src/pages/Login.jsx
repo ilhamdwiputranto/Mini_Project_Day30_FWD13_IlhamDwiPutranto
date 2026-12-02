@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { LogIn, AlertCircle, KeyRound, User, Info, ShieldAlert } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
@@ -8,13 +8,18 @@ function Login() {
   const [password, setPassword] = useState("83r5^_");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const { login } = useAuth();
+  const { login, isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
   const from = location.state?.from?.pathname || "/users";
-
   const redirectMessage = location.state?.message;
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate(from, { replace: true });
+    }
+  }, [isAuthenticated, navigate, from]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -30,6 +35,10 @@ function Login() {
       setLoading(false);
     }
   };
+
+  if (isAuthenticated) {
+    return null;
+  }
 
   return (
     <main className="container-main py-12 flex justify-center">

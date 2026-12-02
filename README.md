@@ -1,9 +1,10 @@
-# Mini Project React: DibiTech Marketplace
+# Mini Project React: DibiTech Marketplace (Day-30 dan Day-35)
 
 **Full Stack Web Development Bootcamp**
 
 - **Nama:** Ilham Dwi Putranto
 - **Kelas:** Full-Stack Web Development
+- **Assignment:** untuk Day-30 dan Day-35
 - **Case Study:** Marketplace (`https://fakestoreapi.com`)
 - **GitHub:** [ilhamdwiputranto](https://github.com/ilhamdwiputranto)
 - **Repository GitHub:** [https://github.com/ilhamdwiputranto/Mini_Project_Day30_FWD13_IlhamDwiPutranto](https://github.com/ilhamdwiputranto/Mini_Project_Day30_FWD13_IlhamDwiPutranto)
@@ -25,6 +26,16 @@ Aplikasi web frontend berbasis **React.js** dan **Tailwind CSS** yang merupakan 
 4. **Tailwind CSS (`^3.4.17`)** — Utility-first CSS framework untuk styling responsif dan konsisten di desktop maupun mobile.
 5. **Lucide React (`^0.468.0`)** — Koleksi ikon SVG modern yang ringan untuk elemen navigasi dan UI.
 6. **Vite (`^6.0.5`)** — Build tool dan development server yang cepat.
+
+---
+
+## Fitur Utama
+
+- **Katalog Produk (`Home`)**: Filter berdasarkan kategori, pencarian produk dengan _debounce_, serta paginasi berbasis query parameter.
+- **Detail Produk (`ProductDetail`)**: Informasi lengkap produk, rating, tombol tambah ke keranjang, dan rekomendasi produk terkait.
+- **Keranjang Belanja (`Cart`)**: Manajemen jumlah item, hapus item, ringkasan belanja, dan alur _checkout_.
+- **Autentikasi & Pengguna (`Login`, `Register`, `UsersList`, `UserDetail`)**: Login/registrasi dan akses daftar pengguna terproteksi.
+- **Seller Center (`ManageProducts`)**: Tambah, edit, filter, dan hapus produk.
 
 ---
 
@@ -122,6 +133,14 @@ Aplikasi web frontend berbasis **React.js** dan **Tailwind CSS** yang merupakan 
 - **Username:** `mor_2314`
 - **Password:** `83r5^_`
 
+### Environment Variable
+
+Salin `.env.example` menjadi `.env` lalu atur variabel berikut:
+
+```env
+VITE_API_BASE_URL=https://fakestoreapi.com
+```
+
 ---
 
 ## Tampilan Aplikasi (Screenshots)
@@ -167,3 +186,13 @@ Aplikasi web frontend berbasis **React.js** dan **Tailwind CSS** yang merupakan 
 |           Error Handling & Retry (Desktop)            |           Error Handling & Retry (Mobile)           |
 | :---------------------------------------------------: | :-------------------------------------------------: |
 | ![Desktop Error & Retry](./docs/desktop-skeleton.png) | ![Mobile Error & Retry](./docs/mobile-skeleton.png) |
+
+### 6. Halaman 404 & Error Boundary
+
+|            Halaman 404 (Desktop)            |           Halaman 404 (Mobile)            |
+| :-----------------------------------------: | :---------------------------------------: |
+| ![Desktop 404](./docs/desktop-notfound.png) | ![Mobile 404](./docs/mobile-notfound.png) |
+
+|                  Error Boundary (Desktop)                   |                  Error Boundary (Mobile)                  |
+| :---------------------------------------------------------: | :-------------------------------------------------------: |
+| ![Desktop Error Boundary](./docs/desktop-errorboundary.png) | ![Mobile Error Boundary](./docs/mobile-errorboundary.png) |
