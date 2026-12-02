@@ -1,12 +1,17 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { ShoppingBag, Trash2, Plus, Minus, ArrowLeft, CheckCircle2 } from "lucide-react";
 import { useCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext";
 import { getAllProducts } from "../services/api";
 import Card from "../components/Card";
 
 function Cart() {
   const { cart, updateQty, removeFromCart, clearCart, totalPrice } = useCart();
+  const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const [checkedOut, setCheckedOut] = useState(false);
   const [allProducts, setAllProducts] = useState([]);
   const [loadingRecs, setLoadingRecs] = useState(true);
@@ -29,6 +34,16 @@ function Cart() {
   const recommendedProducts = allProducts.filter((product) => !cartIds.has(product.id)).slice(0, 4);
 
   const handleCheckout = () => {
+    if (!isAuthenticated) {
+      navigate("/login", {
+        state: {
+          from: location,
+          message: "Silakan login terlebih dahulu untuk melanjutkan proses checkout.",
+        },
+      });
+      return;
+    }
+
     clearCart();
     setCheckedOut(true);
   };
@@ -130,7 +145,7 @@ function Cart() {
               <span className="text-indigo-600">${totalPrice.toFixed(2)}</span>
             </div>
             <button onClick={handleCheckout} className="btn-primary w-full !py-3">
-              Checkout Sekarang
+              {isAuthenticated ? "Checkout Sekarang" : "Login untuk Checkout"}
             </button>
           </div>
         </div>
