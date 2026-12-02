@@ -27,9 +27,10 @@ function ProductDetail() {
         }
         setProduct(data);
 
-        // Ambil produk lain dalam kategori yang sama
+        // Ambil produk lain dalam kategori yang sama (akses .data dari response pagination)
         if (data.category) {
-          const categoryItems = await getProductsByCategory(data.category);
+          const categoryRes = await getProductsByCategory(data.category, 1, 5);
+          const categoryItems = categoryRes.data || [];
           const filtered = categoryItems.filter((item) => item.id !== data.id).slice(0, 4);
           setRelatedProducts(filtered);
         }

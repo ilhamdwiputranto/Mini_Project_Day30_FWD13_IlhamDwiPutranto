@@ -29,8 +29,8 @@ function ManageProducts() {
     const loadInitial = async () => {
       setLoading(true);
       try {
-        const [prodData, catData] = await Promise.all([getAllProducts(), getCategories()]);
-        setProducts(prodData);
+        const [prodRes, catData] = await Promise.all([getAllProducts(1, 50), getCategories()]);
+        setProducts(prodRes.data || []);
         setCategories(catData);
       } catch (err) {
         setFeedback({ type: "error", text: "Gagal memuat data produk." });

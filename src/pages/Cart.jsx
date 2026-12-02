@@ -19,8 +19,8 @@ function Cart() {
   useEffect(() => {
     const fetchRecommendations = async () => {
       try {
-        const data = await getAllProducts();
-        setAllProducts(data);
+        const res = await getAllProducts(1, 20);
+        setAllProducts(res.data || []);
       } catch (err) {
         console.error("Gagal memuat rekomendasi produk:", err);
       } finally {

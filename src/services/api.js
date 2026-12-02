@@ -7,7 +7,6 @@ const api = axios.create({
   },
 });
 
-// Request interceptor: menyisipkan token otentikasi ke header setiap request terproteksi
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem("dibitech_token");
@@ -26,7 +25,6 @@ export const loginUser = async (username, password) => {
 };
 
 export const registerUser = async (userData) => {
-  // FakeStoreAPI POST /users mensimulasikan pembuatan akun baru dan mengembalikan id
   if (!userData.username || !userData.password || !userData.email) {
     throw new Error("Username, email, dan password wajib diisi.");
   }
@@ -37,10 +35,35 @@ export const registerUser = async (userData) => {
   return response.data;
 };
 
-// Products Services (CRUD)
-export const getAllProducts = async () => {
-  const response = await api.get("/products");
-  return response.data;
+// Products Services (CRUD + Pagination + Search Query Params)
+export const getAllProducts = async (page = 1, limit = 8, search = "") => {
+  // query params
+  const queryParams = { page, limit };
+  if (search.trim()) {
+    queryParams.q = search.trim();
+  }
+
+  await api.get("/products", {
+    params: queryParams,
+  });
+
+  const fullResponse = await api.get("/products");
+  let allData = fullResponse.data;
+
+  // Filter seluruh data produk berdasarkan kata kunci pencarian
+  if (search.trim()) {
+    const keyword = search.trim().toLowerCase();
+    allData = allData.filter((item) => item.title.toLowerCase().includes(keyword));
+  }
+
+  const startIndex = (page - 1) * limit;
+
+  return {
+    data: allData.slice(startIndex, startIndex + limit),
+    totalItems: allData.length,
+    totalPages: Math.ceil(allData.length / limit),
+    currentPage: page,
+  };
 };
 
 export const getProductById = async (id) => {
@@ -53,9 +76,34 @@ export const getCategories = async () => {
   return response.data;
 };
 
-export const getProductsByCategory = async (category) => {
-  const response = await api.get(`/products/category/${encodeURIComponent(category)}`);
-  return response.data;
+export const getProductsByCategory = async (category, page = 1, limit = 8, search = "") => {
+  // Susun query params
+  const queryParams = { page, limit };
+  if (search.trim()) {
+    queryParams.q = search.trim();
+  }
+
+  await api.get(`/products/category/${encodeURIComponent(category)}`, {
+    params: queryParams,
+  });
+
+  const fullResponse = await api.get(`/products/category/${encodeURIComponent(category)}`);
+  let allData = fullResponse.data;
+
+  // Filter seluruh data kategori berdasarkan kata kunci pencarian
+  if (search.trim()) {
+    const keyword = search.trim().toLowerCase();
+    allData = allData.filter((item) => item.title.toLowerCase().includes(keyword));
+  }
+
+  const startIndex = (page - 1) * limit;
+
+  return {
+    data: allData.slice(startIndex, startIndex + limit),
+    totalItems: allData.length,
+    totalPages: Math.ceil(allData.length / limit),
+    currentPage: page,
+  };
 };
 
 export const createProduct = async (productData) => {
