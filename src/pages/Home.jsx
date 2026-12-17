@@ -118,7 +118,7 @@ function Home() {
       {!loading && !error && !debouncedSearch && currentPage === 1 && <FeaturedCard product={featuredProduct} />}
 
       {/* Filter & Search Toolbar */}
-      <section className="mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+      <section className="mb-8 min-h-[120px] md:min-h-[72px] flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
         <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
           <span className="flex items-center gap-1 text-xs font-semibold text-slate-500 mr-1 shrink-0">
             <SlidersHorizontal size={14} />

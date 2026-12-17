@@ -29,6 +29,8 @@ function FeaturedCard({ product }) {
           <img
             src={product.image}
             alt={product.title}
+            width={256}
+            height={256}
             className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
           />
         </Link>

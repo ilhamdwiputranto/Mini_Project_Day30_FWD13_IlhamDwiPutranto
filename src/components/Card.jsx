@@ -21,6 +21,8 @@ function Card({ product }) {
             className="w-full h-44 object-contain transition-transform duration-300 group-hover:scale-105"
             src={product.image}
             alt={product.title}
+            width={200}
+            height={176}
             loading="lazy"
           />
         </Link>
