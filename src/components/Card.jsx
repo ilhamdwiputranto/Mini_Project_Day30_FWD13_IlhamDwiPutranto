@@ -24,6 +24,7 @@ function Card({ product }) {
             width={200}
             height={176}
             loading="lazy"
+            decoding="async"
           />
         </Link>
 
