@@ -62,7 +62,7 @@ function Footer() {
           </a>
         </div>
 
-        <p className="text-[0.78rem] text-[#64748b]">&copy; 2026 DibiTech. All rights reserved.</p>
+        <p className="text-[0.78rem] text-[#94a3b8]">© 2026 DibiTech. All rights reserved.</p>
       </div>
     </footer>
   );
