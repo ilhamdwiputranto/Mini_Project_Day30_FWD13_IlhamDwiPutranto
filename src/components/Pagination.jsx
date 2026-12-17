@@ -8,6 +8,7 @@ function Pagination({ currentPage, totalPages, onPageChange }) {
   return (
     <nav aria-label="Pagination" className="flex items-center justify-center gap-2 mt-10 mb-6">
       <button
+        aria-label="Halaman sebelumnya"
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
         className="flex items-center gap-1 px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
@@ -32,6 +33,7 @@ function Pagination({ currentPage, totalPages, onPageChange }) {
       </div>
 
       <button
+        aria-label="Halaman berikutnya"
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
         className="flex items-center gap-1 px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition">

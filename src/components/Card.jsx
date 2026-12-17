@@ -32,10 +32,10 @@ function Card({ product }) {
             {product.category}
           </span>
 
-          <div className="flex items-center gap-1 text-xs text-amber-500 font-medium shrink-0">
-            <Star size={13} className="fill-amber-400 text-amber-400" />
+          <div className="flex items-center gap-1 text-xs text-amber-700 font-medium shrink-0">
+            <Star size={13} className="fill-amber-400 text-amber-500" />
             <span>{product.rating?.rate ?? "4.5"}</span>
-            <span className="text-slate-400">({product.rating?.count ?? 12})</span>
+            <span className="text-slate-600">({product.rating?.count ?? 12})</span>
           </div>
         </div>
 
