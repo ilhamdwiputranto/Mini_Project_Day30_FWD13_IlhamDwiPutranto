@@ -48,7 +48,7 @@ function Card({ product }) {
 
       <div className="pt-3 mt-auto border-t border-[#e2e8f0] flex items-center justify-between gap-2">
         <div>
-          <span className="text-[10px] text-slate-400 block">Harga</span>
+          <span className="text-[10px] text-slate-600 block">Harga</span>
           <span className="text-sm font-extrabold text-[#4f46e5]">${Number(product.price).toFixed(2)}</span>
         </div>
 

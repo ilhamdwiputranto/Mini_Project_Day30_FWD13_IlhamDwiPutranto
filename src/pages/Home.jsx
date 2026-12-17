@@ -115,7 +115,17 @@ function Home() {
         activeCategory={selectedCategory}
       />
 
-      {!loading && !error && !debouncedSearch && currentPage === 1 && <FeaturedCard product={featuredProduct} />}
+      {!error &&
+        !debouncedSearch &&
+        currentPage === 1 &&
+        (loading ? (
+          <section className="mb-10">
+            <div className="h-7 w-48 bg-slate-200 rounded mb-4 animate-pulse" />
+            <div className="h-[520px] md:h-[320px] w-full bg-slate-200 rounded-2xl animate-pulse" />
+          </section>
+        ) : (
+          <FeaturedCard product={featuredProduct} />
+        ))}
 
       {/* Filter & Search Toolbar */}
       <section className="mb-8 min-h-[120px] md:min-h-[72px] flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
