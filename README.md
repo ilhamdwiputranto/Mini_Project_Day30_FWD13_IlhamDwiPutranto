@@ -1,14 +1,20 @@
-# Mini Project React: DibiTech Marketplace (Day-30 dan Day-35)
+# Mini Project React: DibiTech Marketplace (Day-30, Day-35, Day-40)
 
-## **Live Demo Deployment:**
+## **Live Demo Deployment: — Day 35**
 
 ## [https://dibitech-ilham-fwd13.vercel.app](https://dibitech-ilham-fwd13.vercel.app)
+
+## **Laporan Optimasi Performa Web — Day 40 (Web Performance in Front End)**
+
+**Laporan Performa:** [PERFORMANCE.md](./PERFORMANCE.md)
+
+---
 
 **Full Stack Web Development Bootcamp :**
 
 - **Nama:** Ilham Dwi Putranto
 - **Kelas:** Full-Stack Web Development
-- **Assignment:** untuk Day-30 dan Day-35
+- **Assignment:** untuk Day-30, Day-35, dan Day-40 (Web Performance)
 - **Case Study:** Marketplace (`https://fakestoreapi.com`)
 - **GitHub:** [ilhamdwiputranto](https://github.com/ilhamdwiputranto)
 - **Repository GitHub:** [https://github.com/ilhamdwiputranto/Mini_Project_Day30_FWD13_IlhamDwiPutranto](https://github.com/ilhamdwiputranto/Mini_Project_Day30_FWD13_IlhamDwiPutranto)
@@ -45,10 +51,19 @@ Aplikasi web frontend berbasis **React.js** dan **Tailwind CSS** yang merupakan 
 
 ## Struktur Folder
 
-```text
-├── docs/                          # Kumpulan screenshot tampilan desktop & mobile untuk dokumentasi
-├── public/images/
-│   └── logo.png                   # Aset gambar statis publik (logo aplikasi)
+````text
+├── docs/
+│   ├── lighthouse-docs/
+│   │   ├── desktop-after/         # Bukti audit Lighthouse Desktop sesudah optimasi (JSON & PNG)
+│   │   ├── desktop-before/        # Bukti audit Lighthouse Desktop sebelum optimasi (JSON & PNG)
+│   │   ├── gejala/                # Screenshot gejala performa, aksesibilitas, SEO & riwayat commit
+│   │   ├── mobile-after/          # Bukti audit Lighthouse Mobile sesudah optimasi (JSON & PNG)
+│   │   └── mobile-before/         # Bukti audit Lighthouse Mobile sebelum optimasi (JSON & PNG)
+│   └── *.png                      # Kumpulan screenshot tampilan desktop & mobile aplikasi
+├── public/
+│   ├── images/
+│   │   └── logo.png               # Aset gambar statis publik (logo aplikasi)
+│   └── robots.txt                 # File konfigurasi crawling untuk optimasi SEO
 ├── src/
 │   ├── assets/
 │   │   └── hero.png
@@ -77,7 +92,7 @@ Aplikasi web frontend berbasis **React.js** dan **Tailwind CSS** yang merupakan 
 │   ├── services/
 │   │   └── api.js                 # Konfigurasi Axios, request interceptor token, dan fungsi endpoint API
 │   ├── App.css
-│   ├── App.jsx                    # Konfigurasi routing utama aplikasi (public, protected & 404 routes)
+│   ├── App.jsx                    # Konfigurasi routing utama aplikasi (code splitting React.lazy & Suspense)
 │   ├── index.css
 │   └── main.jsx                   # Entry point aplikasi React dan pembungkus Provider (Router, Auth, Cart)
 ├── .env                           # Environment variable lokal (diabaikan oleh Git)
@@ -87,13 +102,12 @@ Aplikasi web frontend berbasis **React.js** dan **Tailwind CSS** yang merupakan 
 ├── index.html
 ├── package-lock.json
 ├── package.json
+├── PERFORMANCE.md                 # Laporan hasil audit dan optimasi performa web (Day 40)
 ├── postcss.config.js
 ├── README.md
 ├── tailwind.config.js
 ├── vercel.json                    # Konfigurasi SPA rewrite untuk deployment di Vercel
-└── vite.config.js
-```
-
+└── vite.config.js                 # Konfigurasi build Vite & pemisahan manualChunks
 ---
 
 ## Fitur Utama & Tambahan
@@ -126,7 +140,8 @@ Aplikasi web frontend berbasis **React.js** dan **Tailwind CSS** yang merupakan 
    ```bash
    git clone https://github.com/ilhamdwiputranto/Mini_Project_Day30_FWD13_IlhamDwiPutranto.git
    cd Mini_Project_Day30_FWD13_IlhamDwiPutranto
-   ```
+````
+
 2. Instal seluruh dependensi:
    ```bash
    npm install
