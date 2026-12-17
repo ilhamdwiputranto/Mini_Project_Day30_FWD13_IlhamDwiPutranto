@@ -19,7 +19,7 @@ function Card({ product }) {
         <Link to={`/products/${product.id}`} className="block relative overflow-hidden rounded-lg bg-white p-4 mb-3 border border-slate-100">
           <img
             className="w-full h-44 object-contain transition-transform duration-300 group-hover:scale-105"
-            src={product.image}
+            src={`https://wsrv.nl/?url=${encodeURIComponent(product.image)}&w=300&output=webp`}
             alt={product.title}
             width={200}
             height={176}

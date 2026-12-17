@@ -27,7 +27,7 @@ function FeaturedCard({ product }) {
           to={`/products/${product.id}`}
           className="w-full md:w-[40%] h-64 bg-white rounded-xl p-6 flex items-center justify-center overflow-hidden group">
           <img
-            src={product.image}
+            src={`https://wsrv.nl/?url=${encodeURIComponent(product.image)}&w=500&output=webp`}
             alt={product.title}
             width={256}
             height={256}
